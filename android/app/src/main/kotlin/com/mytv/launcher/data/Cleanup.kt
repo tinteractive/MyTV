@@ -237,11 +237,14 @@ object Cleanup {
         }
     }.getOrDefault(pkg)
 
-    /** Switches a package off or on through the TV's own debug bridge. Throws LocalAdb.NotAvailable/NotApproved. */
-    fun set(c: Context, pkg: String, enable: Boolean, onApprovalNeeded: () -> Unit, approvalTimeoutMs: Int = 90_000): String {
+    /**
+     * Switches a package off or on through the TV's own debug bridge. Throws LocalAdb.NotAvailable/NotApproved. With
+     * [prompt] false the TV is never asked "Allow debugging?" (background work).
+     */
+    fun set(c: Context, pkg: String, enable: Boolean, onApprovalNeeded: () -> Unit, approvalTimeoutMs: Int = 90_000, prompt: Boolean = true): String {
         require(pkg == stock(c) || ITEMS.any { it.pkg == pkg } || pkg in others(c)) { "not an allowed package" }
         val cmd = if (enable) "pm enable $pkg" else "pm disable-user --user 0 $pkg"
-        return LocalAdb.shell(cmd, onApprovalNeeded, approvalTimeoutMs).trim()
+        return LocalAdb.shell(cmd, onApprovalNeeded, approvalTimeoutMs, prompt).trim()
     }
 
     /**
