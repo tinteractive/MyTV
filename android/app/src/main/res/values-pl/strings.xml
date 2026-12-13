@@ -3,7 +3,7 @@
 <resources>
     <string name="app_name">MyTV Launcher</string>
     <string name="home_watch_label">Przycisk Home MyTV</string>
-    <string name="home_watch_description">Otwiera MyTV, gdy pojawia się własny ekran główny telewizora (np. po naciśnięciu przycisku Home lub przy uruchamianiu). Widzi tylko, że ten ekran główny wychodzi na pierwszy plan; nie odczytuje zawartości ekranu. Korzysta tylko z kilku przycisków pilota: przyciski Źródła i Aplikacje otwierają odpowiednio Źródła i Wszystkie aplikacje MyTV; gdy otworzysz własny ekran główny telewizora z MyTV, kolejne naciśnięcie Home przenosi cię z powrotem; a gdy uczysz MyTV przycisku, używa następnego naciśniętego przycisku. Wszystkie inne przyciski są przekazywane dalej bez zmian i nie są używane.</string>
+    <string name="home_watch_description">Otwiera MyTV, gdy pojawia się własny ekran główny telewizora (np. po naciśnięciu przycisku Home lub przy uruchamianiu). Widzi tylko, że ten ekran główny wychodzi na pierwszy plan; nie odczytuje zawartości ekranu. Korzysta tylko z kilku przycisków pilota: przyciski Źródła i Aplikacje otwierają odpowiednio Źródła i Wszystkie aplikacje MyTV; przycisk Home od razu otwiera MyTV; a gdy uczysz MyTV przycisku, używa następnego naciśniętego przycisku. Wszystkie inne przyciski są przekazywane dalej bez zmian i nie są używane.</string>
     <string name="all_apps">Wszystkie aplikacje</string>
     <string name="settings">Ustawienia</string>
     <string name="wx_choose_location">Wybierz lokalizację pogody</string>

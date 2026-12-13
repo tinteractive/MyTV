@@ -25,6 +25,14 @@ internal object RemoteCodes {
     fun taught(keyCode: Int, scanCode: Int, key: Int, scan: Int): Boolean =
         key != -1 && keyCode == key && (scan <= 0 || scanCode <= 0 || scanCode == scan)
 
+    /**
+     * The Home-button helper takes Home itself and opens MyTV at once, so the TV's own home screen never shows first.
+     * Not while it stands aside after crashes (Home must then still reach the TV) and not during MyTV's screensaver
+     * (the key has to reach it to wake the TV).
+     */
+    fun takesHome(keyCode: Int, standingAside: Boolean, dreaming: Boolean): Boolean =
+        keyCode == KeyEvent.KEYCODE_HOME && !standingAside && !dreaming
+
     fun isSources(keyCode: Int, scanCode: Int, key: Int, scan: Int, philips: Boolean): Boolean =
         keyCode == KeyEvent.KEYCODE_TV_INPUT || taught(keyCode, scanCode, key, scan) ||
             (philips && scanCode == PHILIPS_SOURCES_SCAN)

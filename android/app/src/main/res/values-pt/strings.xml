@@ -3,7 +3,7 @@
 <resources>
     <string name="app_name">MyTV Launcher</string>
     <string name="home_watch_label">Botão Início do MyTV</string>
-    <string name="home_watch_description">Abre o MyTV quando aparece o ecrã inicial próprio da TV (por exemplo, após o botão Início ou ao ligar). Só vê que esse ecrã passa para a frente; não lê o conteúdo do ecrã. Usa apenas algumas teclas do comando: os botões Fontes e Apps abrem as Fontes e Todas as apps do MyTV; depois de abrir o ecrã inicial da TV a partir do MyTV, a próxima pressão em Início trá-lo de volta; e enquanto o MyTV aprende um botão, é usada a tecla premida a seguir. Todas as outras teclas são passadas sem alterações e não usadas.</string>
+    <string name="home_watch_description">Abre o MyTV quando aparece o ecrã inicial próprio da TV (por exemplo, após o botão Início ou ao ligar). Só vê que esse ecrã passa para a frente; não lê o conteúdo do ecrã. Usa apenas algumas teclas do comando: os botões Fontes e Apps abrem as Fontes e Todas as apps do MyTV; o botão Início abre o MyTV de imediato; e enquanto o MyTV aprende um botão, é usada a tecla premida a seguir. Todas as outras teclas são passadas sem alterações e não usadas.</string>
     <string name="all_apps">Todas as apps</string>
     <string name="settings">Definições</string>
     <string name="wx_choose_location">Escolher local do tempo</string>

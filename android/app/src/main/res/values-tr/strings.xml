@@ -3,7 +3,7 @@
 <resources>
     <string name="app_name">MyTV Launcher</string>
     <string name="home_watch_label">MyTV Ana Ekran düğmesi</string>
-    <string name="home_watch_description">TV\'nin kendi ana ekranı göründüğünde (örneğin Ana Ekran düğmesine basıldıktan sonra veya açılışta) MyTV\'yi açar. Yalnızca bu ana ekranın öne geldiğini görür; ekran içeriğini okumaz. Kumandanın tuşlarından yalnızca birkaçını kullanır: Kaynaklar ve Uygulamalar düğmeleri MyTV\'nin Kaynaklar ve Tüm uygulamalar ekranlarını açar; TV\'nin kendi ana ekranını MyTV\'den açtıktan sonra Ana Ekran düğmesine bir sonraki basış sizi geri getirir; MyTV\'ye bir düğme öğretirken de bir sonraki basılan tuşu kullanır. Diğer tüm tuşlar değiştirilmeden aktarılır ve kullanılmaz.</string>
+    <string name="home_watch_description">TV\'nin kendi ana ekranı göründüğünde (örneğin Ana Ekran düğmesine basıldıktan sonra veya açılışta) MyTV\'yi açar. Yalnızca bu ana ekranın öne geldiğini görür; ekran içeriğini okumaz. Kumandanın tuşlarından yalnızca birkaçını kullanır: Kaynaklar ve Uygulamalar düğmeleri MyTV\'nin Kaynaklar ve Tüm uygulamalar ekranlarını açar; Ana Ekran düğmesi MyTV\'yi hemen açar; MyTV\'ye bir düğme öğretirken de bir sonraki basılan tuşu kullanır. Diğer tüm tuşlar değiştirilmeden aktarılır ve kullanılmaz.</string>
     <string name="all_apps">Tüm uygulamalar</string>
     <string name="settings">Ayarlar</string>
     <string name="wx_choose_location">Hava durumu konumunu seçin</string>

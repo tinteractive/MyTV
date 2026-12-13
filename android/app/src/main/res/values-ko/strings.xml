@@ -3,7 +3,7 @@
 <resources>
     <string name="app_name">MyTV Launcher</string>
     <string name="home_watch_label">MyTV 홈 버튼</string>
-    <string name="home_watch_description">TV 자체 홈 화면이 나타나면(예: 홈 버튼을 누르거나 TV를 켤 때) MyTV를 엽니다. 이 홈 화면이 앞에 표시되는 것만 감지하며 화면 내용은 읽지 않습니다. 리모컨 키 중 몇 개만 사용합니다. 입력 소스 버튼과 앱 버튼은 각각 MyTV의 입력 소스와 모든 앱을 열고, MyTV에서 TV 자체 홈 화면을 연 후에는 다음 홈 버튼 입력으로 MyTV로 돌아오며, MyTV에 버튼을 학습시키는 동안에는 다음에 누르는 키를 사용합니다. 다른 모든 키는 변경 없이 그대로 전달되며 사용되지 않습니다.</string>
+    <string name="home_watch_description">TV 자체 홈 화면이 나타나면(예: 홈 버튼을 누르거나 TV를 켤 때) MyTV를 엽니다. 이 홈 화면이 앞에 표시되는 것만 감지하며 화면 내용은 읽지 않습니다. 리모컨 키 중 몇 개만 사용합니다. 입력 소스 버튼과 앱 버튼은 각각 MyTV의 입력 소스와 모든 앱을 열고, 홈 버튼은 MyTV를 바로 열며, MyTV에 버튼을 학습시키는 동안에는 다음에 누르는 키를 사용합니다. 다른 모든 키는 변경 없이 그대로 전달되며 사용되지 않습니다.</string>
     <string name="all_apps">모든 앱</string>
     <string name="settings">설정</string>
     <string name="wx_choose_location">날씨 위치 선택</string>

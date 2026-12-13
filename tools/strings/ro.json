@@ -4,7 +4,7 @@
  "strings": {
   "app_name": "MyTV Launcher",
   "home_watch_label": "Buton Home MyTV",
-  "home_watch_description": "Deschide MyTV când apare ecranul de pornire propriu al televizorului (de exemplu, după butonul Home sau la pornire). Vede doar că acest ecran de pornire trece în prim-plan; nu citește conținutul ecranului. Folosește doar câteva taste ale telecomenzii: butoanele Intrări și Aplicații deschid Intrările, respectiv Toate aplicațiile din MyTV; după ce deschizi din MyTV ecranul de pornire al televizorului, următoarea apăsare pe Home te aduce înapoi; iar cât timp MyTV învață un buton, folosește următoarea tastă apăsată. Toate celelalte taste sunt transmise mai departe neschimbate și nu sunt folosite.",
+  "home_watch_description": "Deschide MyTV când apare ecranul de pornire propriu al televizorului (de exemplu, după butonul Home sau la pornire). Vede doar că acest ecran de pornire trece în prim-plan; nu citește conținutul ecranului. Folosește doar câteva taste ale telecomenzii: butoanele Intrări și Aplicații deschid Intrările, respectiv Toate aplicațiile din MyTV; butonul Home deschide imediat MyTV; iar cât timp MyTV învață un buton, folosește următoarea tastă apăsată. Toate celelalte taste sunt transmise mai departe neschimbate și nu sunt folosite.",
   "all_apps": "Toate aplicațiile",
   "settings": "Setări",
   "wx_choose_location": "Alege locația meteo",

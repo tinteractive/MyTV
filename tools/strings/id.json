@@ -4,7 +4,7 @@
  "strings": {
   "app_name": "MyTV Launcher",
   "home_watch_label": "Tombol Beranda MyTV",
-  "home_watch_description": "Membuka MyTV saat layar utama bawaan TV muncul (misalnya setelah tombol Beranda ditekan atau saat TV dinyalakan). Hanya mendeteksi bahwa layar utama ini muncul di depan; tidak membaca konten layar. Hanya menggunakan beberapa tombol remote: tombol Sumber dan tombol Aplikasi membuka Sumber dan Semua aplikasi di MyTV; setelah Anda membuka layar utama bawaan TV dari MyTV, tekanan tombol Beranda berikutnya membawa Anda kembali; dan saat Anda mengajarkan tombol ke MyTV, tombol berikutnya yang ditekan akan digunakan. Semua tombol lain diteruskan tanpa diubah dan tidak digunakan.",
+  "home_watch_description": "Membuka MyTV saat layar utama bawaan TV muncul (misalnya setelah tombol Beranda ditekan atau saat TV dinyalakan). Hanya mendeteksi bahwa layar utama ini muncul di depan; tidak membaca konten layar. Hanya menggunakan beberapa tombol remote: tombol Sumber dan tombol Aplikasi membuka Sumber dan Semua aplikasi di MyTV; tombol Beranda langsung membuka MyTV; dan saat Anda mengajarkan tombol ke MyTV, tombol berikutnya yang ditekan akan digunakan. Semua tombol lain diteruskan tanpa diubah dan tidak digunakan.",
   "all_apps": "Semua aplikasi",
   "settings": "Setelan",
   "wx_choose_location": "Pilih lokasi cuaca",

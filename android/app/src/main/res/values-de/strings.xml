@@ -3,7 +3,7 @@
 <resources>
     <string name="app_name">MyTV Launcher</string>
     <string name="home_watch_label">MyTV Home-Taste</string>
-    <string name="home_watch_description">Öffnet MyTV, wenn der eigene Startbildschirm des Fernsehers erscheint (zum Beispiel nach der Home-Taste oder beim Einschalten). Sieht nur, dass dieser Startbildschirm in den Vordergrund kommt; liest keine Bildschirminhalte. Nutzt von den Tasten der Fernbedienung nur einige wenige: Die Quellen-Taste und die Apps-Taste öffnen die Quellen bzw. Alle Apps von MyTV; nachdem du den eigenen Startbildschirm über MyTV geöffnet hast, bringt dich der nächste Druck auf Home zurück; und während du in MyTV eine Taste anlernst, wird die nächste gedrückte Taste verwendet. Alle anderen Tasten werden unverändert weitergegeben und nicht verwendet.</string>
+    <string name="home_watch_description">Öffnet MyTV, wenn der eigene Startbildschirm des Fernsehers erscheint (zum Beispiel nach der Home-Taste oder beim Einschalten). Sieht nur, dass dieser Startbildschirm in den Vordergrund kommt; liest keine Bildschirminhalte. Nutzt von den Tasten der Fernbedienung nur einige wenige: Die Quellen-Taste und die Apps-Taste öffnen die Quellen bzw. Alle Apps von MyTV; die Home-Taste öffnet MyTV sofort; und während du in MyTV eine Taste anlernst, wird die nächste gedrückte Taste verwendet. Alle anderen Tasten werden unverändert weitergegeben und nicht verwendet.</string>
     <string name="all_apps">Alle Apps</string>
     <string name="settings">Einstellungen</string>
     <string name="wx_choose_location">Wetterort wählen</string>

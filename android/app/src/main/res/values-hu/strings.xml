@@ -3,7 +3,7 @@
 <resources>
     <string name="app_name">MyTV Launcher</string>
     <string name="home_watch_label">MyTV Kezdőlap gomb</string>
-    <string name="home_watch_description">Megnyitja a MyTV-t, amikor megjelenik a tévé saját kezdőképernyője (például a Kezdőlap gomb megnyomása után vagy bekapcsoláskor). Csak azt észleli, hogy ez a kezdőképernyő előtérbe kerül; a képernyő tartalmát nem olvassa. A távirányító gombjai közül csak néhányat használ: a Források gomb a MyTV Forrásait, az Alkalmazások gomb pedig az Összes alkalmazás nézetet nyitja meg; miután a MyTV-ből megnyitotta a tévé saját kezdőképernyőjét, a Kezdőlap gomb következő megnyomása visszaviszi Önt; és amíg egy gombot betanít a MyTV-nek, a következő megnyomott gombot használja. Minden más gombot változatlanul továbbad, és nem használ.</string>
+    <string name="home_watch_description">Megnyitja a MyTV-t, amikor megjelenik a tévé saját kezdőképernyője (például a Kezdőlap gomb megnyomása után vagy bekapcsoláskor). Csak azt észleli, hogy ez a kezdőképernyő előtérbe kerül; a képernyő tartalmát nem olvassa. A távirányító gombjai közül csak néhányat használ: a Források gomb a MyTV Forrásait, az Alkalmazások gomb pedig az Összes alkalmazás nézetet nyitja meg; a Kezdőlap gomb azonnal megnyitja a MyTV-t; és amíg egy gombot betanít a MyTV-nek, a következő megnyomott gombot használja. Minden más gombot változatlanul továbbad, és nem használ.</string>
     <string name="all_apps">Összes alkalmazás</string>
     <string name="settings">Beállítások</string>
     <string name="wx_choose_location">Időjárás helyének kiválasztása</string>

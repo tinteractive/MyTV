@@ -3,7 +3,7 @@
 <resources>
     <string name="app_name">MyTV Launcher</string>
     <string name="home_watch_label">Bouton Accueil MyTV</string>
-    <string name="home_watch_description">Ouvre MyTV quand l\'écran d\'accueil du téléviseur apparaît (par exemple après le bouton Accueil ou au démarrage). Voit seulement que cet écran passe au premier plan ; ne lit pas le contenu de l\'écran. N\'utilise que quelques touches de la télécommande : les boutons Sources et Applis ouvrent respectivement les Sources et Toutes les applis de MyTV, une fois l\'accueil du téléviseur ouvert depuis MyTV, la pression suivante sur Accueil vous ramène, et pendant que vous apprenez un bouton à MyTV, la touche suivante est utilisée. Toutes les autres touches sont transmises sans modification et non utilisées.</string>
+    <string name="home_watch_description">Ouvre MyTV quand l\'écran d\'accueil du téléviseur apparaît (par exemple après le bouton Accueil ou au démarrage). Voit seulement que cet écran passe au premier plan ; ne lit pas le contenu de l\'écran. N\'utilise que quelques touches de la télécommande : les boutons Sources et Applis ouvrent respectivement les Sources et Toutes les applis de MyTV, le bouton Accueil ouvre MyTV aussitôt, et pendant que vous apprenez un bouton à MyTV, la touche suivante est utilisée. Toutes les autres touches sont transmises sans modification et non utilisées.</string>
     <string name="all_apps">Toutes les applis</string>
     <string name="settings">Paramètres</string>
     <string name="wx_choose_location">Choisir le lieu météo</string>

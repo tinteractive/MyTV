@@ -4,7 +4,7 @@
  "strings": {
   "app_name": "MyTV Launcher",
   "home_watch_label": "MyTV Koti-painike",
-  "home_watch_description": "Avaa MyTV:n, kun television oma aloitusnäyttö tulee näkyviin (esimerkiksi Koti-painikkeen painamisen jälkeen tai käynnistyksessä). Näkee vain, että tämä aloitusnäyttö tulee etualalle; ei lue näytön sisältöä. Käyttää kaukosäätimen näppäimistä vain muutamaa: Lähteet- ja Sovellukset-painikkeet avaavat MyTV:n Lähteet ja Kaikki sovellukset; kun avaat television oman aloitusnäytön MyTV:stä, seuraava Koti-painikkeen painallus tuo sinut takaisin; ja kun opetat MyTV:lle painiketta, se käyttää seuraavaa painamaasi näppäintä. Kaikki muut näppäimet välitetään eteenpäin muuttumattomina eikä niitä käytetä.",
+  "home_watch_description": "Avaa MyTV:n, kun television oma aloitusnäyttö tulee näkyviin (esimerkiksi Koti-painikkeen painamisen jälkeen tai käynnistyksessä). Näkee vain, että tämä aloitusnäyttö tulee etualalle; ei lue näytön sisältöä. Käyttää kaukosäätimen näppäimistä vain muutamaa: Lähteet- ja Sovellukset-painikkeet avaavat MyTV:n Lähteet ja Kaikki sovellukset; Koti-painike avaa MyTV:n heti; ja kun opetat MyTV:lle painiketta, se käyttää seuraavaa painamaasi näppäintä. Kaikki muut näppäimet välitetään eteenpäin muuttumattomina eikä niitä käytetä.",
   "all_apps": "Kaikki sovellukset",
   "settings": "Asetukset",
   "wx_choose_location": "Valitse sään sijainti",

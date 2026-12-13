@@ -3,7 +3,7 @@
 <resources>
     <string name="app_name">MyTV Launcher</string>
     <string name="home_watch_label">MyTV Hemknapp</string>
-    <string name="home_watch_description">Öppnar MyTV när tv:ns egen startskärm visas (till exempel efter hemknappen eller vid start). Ser bara att startskärmen hamnar i förgrunden; läser inget skärminnehåll. Använder bara några få av fjärrkontrollens knappar: källknappen och appknappen öppnar MyTV:s Källor och Alla appar; när du har öppnat tv:ns egen startskärm från MyTV tar nästa tryck på Hem dig tillbaka; och medan du lär in en knapp i MyTV används nästa knapp du trycker på. Alla andra knappar skickas vidare oförändrade och används inte.</string>
+    <string name="home_watch_description">Öppnar MyTV när tv:ns egen startskärm visas (till exempel efter hemknappen eller vid start). Ser bara att startskärmen hamnar i förgrunden; läser inget skärminnehåll. Använder bara några få av fjärrkontrollens knappar: källknappen och appknappen öppnar MyTV:s Källor och Alla appar; hemknappen öppnar MyTV direkt; och medan du lär in en knapp i MyTV används nästa knapp du trycker på. Alla andra knappar skickas vidare oförändrade och används inte.</string>
     <string name="all_apps">Alla appar</string>
     <string name="settings">Inställningar</string>
     <string name="wx_choose_location">Välj plats för vädret</string>

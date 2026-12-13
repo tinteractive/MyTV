@@ -3,7 +3,7 @@
 <resources>
     <string name="app_name">MyTV Launcher</string>
     <string name="home_watch_label">MyTV Home button</string>
-    <string name="home_watch_description">Opens MyTV when the TV\'s own home screen appears (for example after the Home button or at start-up). Only sees that this home screen comes to the front; reads no screen content. Of the remote\'s keys it uses only a few: the Sources and Apps buttons open MyTV\'s Sources and All apps, after you open the TV\'s own home screen from MyTV the next Home press brings you back, and while you teach MyTV a button it uses the next key. Every other key is passed on unchanged and not used.</string>
+    <string name="home_watch_description">Opens MyTV when the TV\'s own home screen appears (for example after the Home button or at start-up). Only sees that this home screen comes to the front; reads no screen content. Of the remote\'s keys it uses only a few: the Sources and Apps buttons open MyTV\'s Sources and All apps, the Home button opens MyTV at once, and while you teach MyTV a button it uses the next key. Every other key is passed on unchanged and not used.</string>
     <string name="all_apps">All apps</string>
     <string name="settings">Settings</string>
     <string name="wx_choose_location">Choose weather location</string>

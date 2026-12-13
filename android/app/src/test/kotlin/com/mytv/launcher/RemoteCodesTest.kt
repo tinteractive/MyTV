@@ -39,6 +39,13 @@ class RemoteCodesTest {
         assertFalse(RemoteCodes.isApps(301, 12, 300, 12))
     }
 
+    @Test fun homeTakenUnlessStandingAsideOrDreaming() {
+        assertTrue(RemoteCodes.takesHome(KeyEvent.KEYCODE_HOME, standingAside = false, dreaming = false))
+        assertFalse(RemoteCodes.takesHome(KeyEvent.KEYCODE_HOME, standingAside = true, dreaming = false))   // crashes: TV's own home
+        assertFalse(RemoteCodes.takesHome(KeyEvent.KEYCODE_HOME, standingAside = false, dreaming = true))   // wakes the screensaver
+        assertFalse(RemoteCodes.takesHome(KeyEvent.KEYCODE_BACK, standingAside = false, dreaming = false))
+    }
+
     @Test fun philipsRecognisedByManufacturerOrBrand() {
         assertTrue(RemoteCodes.isPhilips("TPV", "Philips"))
         assertTrue(RemoteCodes.isPhilips("tpv", null))

@@ -4,7 +4,7 @@
  "strings": {
   "app_name": "MyTV Launcher",
   "home_watch_label": "Tasto Home MyTV",
-  "home_watch_description": "Apre MyTV quando compare la schermata Home della TV (ad esempio dopo il tasto Home o all’accensione). Vede solo che questa schermata Home passa in primo piano; non legge i contenuti dello schermo. Usa solo alcuni tasti del telecomando: i tasti Ingressi e App aprono rispettivamente gli Ingressi e Tutte le app di MyTV; dopo che hai aperto la schermata Home della TV da MyTV, la successiva pressione di Home ti riporta indietro; e mentre insegni un tasto a MyTV, usa il tasto successivo che premi. Tutti gli altri tasti vengono inoltrati senza modifiche e non utilizzati.",
+  "home_watch_description": "Apre MyTV quando compare la schermata Home della TV (ad esempio dopo il tasto Home o all’accensione). Vede solo che questa schermata Home passa in primo piano; non legge i contenuti dello schermo. Usa solo alcuni tasti del telecomando: i tasti Ingressi e App aprono rispettivamente gli Ingressi e Tutte le app di MyTV; il tasto Home apre subito MyTV; e mentre insegni un tasto a MyTV, usa il tasto successivo che premi. Tutti gli altri tasti vengono inoltrati senza modifiche e non utilizzati.",
   "all_apps": "Tutte le app",
   "settings": "Impostazioni",
   "wx_choose_location": "Scegli località meteo",
