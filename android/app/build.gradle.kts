@@ -14,7 +14,10 @@ fun sig(k: String, env: String): String? = System.getenv(env) ?: signing.getProp
 
 android {
     namespace = "com.mytv.launcher"
-    compileSdk = 37
+    // 37.1: Compose 1.13 (BOM 2026.11) compiles only against it. Only what the code may call; targetSdk stays.
+    compileSdk {
+        version = release(37) { minorApiLevel = 1 }
+    }
     defaultConfig {
         applicationId = "com.tinteractive.mytv"   // Play-compatible id; the code package stays com.mytv.launcher
         minSdk = 26
