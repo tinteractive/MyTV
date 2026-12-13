@@ -23,6 +23,9 @@ data class AppEntry(
     val origLabel: String = label,
 )
 
+/** A "banner" that is about square (some apps give their icon) would be stretched to 16:9: icon and name instead. */
+internal fun isSquareBanner(w: Int, h: Int) = w > 0 && h > 0 && w < h * 1.4f
+
 /** Discovers apps that are actually installed and launchable on this TV. */
 class AppRepository(private val context: Context, private val prefs: Prefs) {
 
@@ -59,6 +62,9 @@ class AppRepository(private val context: Context, private val prefs: Prefs) {
         sequence = pm.getChangedPackages(sequence.coerceAtLeast(0))?.sequenceNumber ?: sequence.coerceAtLeast(0)
         val main = Intent(Intent.ACTION_MAIN)
         val leanback = pm.queryIntentActivities(Intent(main).addCategory(Intent.CATEGORY_LEANBACK_LAUNCHER), 0)
+        // App names come in the TV's language: after a change only the names are read again, the art is kept.
+        val locales = systemLocales()
+        val relabel = locales != labelLocales
         val seen = HashSet<String>()
         val out = ArrayList<AppEntry>()
         for (ri in leanback) {
@@ -67,8 +73,15 @@ class AppRepository(private val context: Context, private val prefs: Prefs) {
             if (!seen.add(ai.packageName)) continue
             val cn = ComponentName(ai.packageName, ai.name)
             val updated = runCatching { pm.getPackageInfo(ai.packageName, 0).lastUpdateTime }.getOrDefault(0L)
-            cache[cn.flattenToString()]?.let { (t, e) -> if (t == updated) { out += e; continue } }
-            val bannerBmp = runCatching { (ai.loadBanner(pm) ?: ai.applicationInfo.loadBanner(pm))?.toBitmap(320, 180) }.getOrNull()
+            cache[cn.flattenToString()]?.let { (t, e) ->
+                if (t == updated) {
+                    out += if (!relabel) e else ri.loadLabel(pm).toString().let { l -> e.copy(label = l, origLabel = l) }.also { cache[e.key] = t to it }
+                    continue
+                }
+            }
+            val bannerBmp = runCatching {
+                (ai.loadBanner(pm) ?: ai.applicationInfo.loadBanner(pm))?.takeUnless { isSquareBanner(it.intrinsicWidth, it.intrinsicHeight) }?.toBitmap(320, 180)
+            }.getOrNull()
             val banner = bannerBmp?.asImageBitmap()
             // The tall dock version is built later, only for apps that are in the dock.
             bannerBmp?.let { bannerBitmaps[cn.flattenToString()] = it }
@@ -78,6 +91,7 @@ class AppRepository(private val context: Context, private val prefs: Prefs) {
             cache[e.key] = updated to e
             out += e
         }
+        labelLocales = locales
         applyDefaults(out)
         val hidden = prefs.hidden
         val withTall = out.map { e -> if (e.key in hidden) e else withDockArt(e) }
@@ -147,7 +161,7 @@ class AppRepository(private val context: Context, private val prefs: Prefs) {
      * Whether an app was installed, removed, updated, or switched on/off since the last load: one call to Android
      * instead of a lookup per app on every Home (tv-vibehack does the same).
      */
-    fun changedSinceLoad(): Boolean = sequence < 0 ||
+    fun changedSinceLoad(): Boolean = sequence < 0 || labelLocales != systemLocales() ||
         context.packageManager.getChangedPackages(sequence)?.packageNames?.any { it != context.packageName } == true
 
     companion object {
@@ -166,6 +180,9 @@ class AppRepository(private val context: Context, private val prefs: Prefs) {
 
         /** Android's package-change counter at the last load (-1 = never loaded in this process). */
         @Volatile private var sequence = -1
+        /** The TV's languages the cached app names are in (MyTV's own language setting does not change them). */
+        @Volatile private var labelLocales: String? = null
+        private fun systemLocales(): String = android.content.res.Resources.getSystem().configuration.locales.toLanguageTags()
         /**
          * Decoded art per app, reused while the app is not updated (onResume used to decode everything again). For
          * the whole process, so a home screen that Android builds anew (language change, memory) needs no decoding.

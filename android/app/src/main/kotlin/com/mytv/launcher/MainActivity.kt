@@ -177,6 +177,16 @@ class MainActivity : ComponentActivity() {
         super.onDestroy()
     }
 
+    /**
+     * MyTV handles a new TV language itself (no new screen): keep MyTV's own language for dates, and read the app
+     * names again in the TV's new language (one cheap check when nothing changed).
+     */
+    override fun onConfigurationChanged(newConfig: android.content.res.Configuration) {
+        super.onConfigurationChanged(newConfig)
+        com.mytv.launcher.ui.applyMyTvLocale(this)
+        state.refreshApps(onlyIfChanged = true)
+    }
+
     override fun onTrimMemory(level: Int) {
         super.onTrimMemory(level)
         if (inFront) return

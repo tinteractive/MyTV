@@ -51,4 +51,18 @@ class LogicTest {
         assertTrue(!com.mytv.launcher.QuietHours.inWindow(s, java.time.LocalTime.of(7, 0)))
         assertTrue(!com.mytv.launcher.QuietHours.inWindow(s, java.time.LocalTime.of(12, 0)))
     }
+
+    @Test fun squareBannersCountAsNoBanner() {
+        assertTrue(com.mytv.launcher.data.isSquareBanner(320, 320))
+        assertTrue(com.mytv.launcher.data.isSquareBanner(400, 300))      // 4:3 would be stretched too
+        assertTrue(!com.mytv.launcher.data.isSquareBanner(320, 180))     // a real 16:9 banner
+        assertTrue(!com.mytv.launcher.data.isSquareBanner(-1, -1))       // size unknown: keep it
+    }
+
+    @Test fun youTubeWithoutVideoSearchesForTheTitle() {
+        fun item(pkg: String, title: String) = com.mytv.launcher.data.WatchItem(pkg, title, null, null, null, null, 0L, historyKey = "k")
+        assertEquals("Big Buck Bunny", com.mytv.launcher.data.youTubeSearchQuery(item("com.google.android.youtube.tv", " Big Buck Bunny ")))
+        assertEquals(null, com.mytv.launcher.data.youTubeSearchQuery(item("com.google.android.youtube.tv", "  ")))
+        assertEquals(null, com.mytv.launcher.data.youTubeSearchQuery(item("com.plexapp.android", "Big Buck Bunny")))
+    }
 }

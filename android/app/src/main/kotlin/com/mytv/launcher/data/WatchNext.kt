@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 package com.mytv.launcher.data
 
+import android.app.SearchManager
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -20,6 +21,9 @@ data class WatchItem(
     val engagedAt: Long,
     val historyKey: String? = null, // MyTV's own history entry (History), which the viewer may remove
 )
+
+/** What to search YouTube for when the item has no working link (MyTV's history did not find the video): its title. */
+internal fun youTubeSearchQuery(item: WatchItem): String? = item.title.trim().takeIf { "youtube" in item.pkg && it.isNotEmpty() }
 
 /**
  * "Continue watching" from Android TV's TvProvider: the Watch Next row that apps (Netflix, …) publish for the
@@ -162,6 +166,11 @@ object WatchNext {
             selector = null; clipData = null; flags = 0; setPackage(item.pkg)
             component?.let { if (it.packageName != item.pkg) component = null }
         }?.takeIf { it.resolveActivity(c.packageManager) != null }
+        // YouTube without the video: its search for the title is closer than its start page (else the app as before).
+        val search = if (direct != null) null else youTubeSearchQuery(item)?.let { q ->
+            Intent(Intent.ACTION_SEARCH).setPackage(item.pkg).putExtra(SearchManager.QUERY, q).takeIf { it.resolveActivity(c.packageManager) != null }
+        }
+        if (search != null && runCatching { c.startActivity(search.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }.isSuccess) return true
         // The app's own link where it still works; otherwise just the app.
         val i = direct ?: c.packageManager.getLeanbackLaunchIntentForPackage(item.pkg) ?: c.packageManager.getLaunchIntentForPackage(item.pkg) ?: return false
         c.startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); true
