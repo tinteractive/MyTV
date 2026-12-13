@@ -125,7 +125,7 @@ class BackgroundRepository(private val context: Context) {
         while (bounds.outWidth / (sample * 2) >= w && bounds.outHeight / (sample * 2) >= h) sample *= 2
         val sampledW = bounds.outWidth / sample
         val targetW = kotlin.math.ceil(bounds.outWidth * maxOf(w / bounds.outWidth.toFloat(), h / bounds.outHeight.toFloat())).toInt()
-        val o = BitmapFactory.Options().apply {
+        val o = Net.showOptions().apply {
             inSampleSize = sample; inPreferredConfig = config
             if (targetW < sampledW) { inScaled = true; inDensity = sampledW; inTargetDensity = targetW }
         }
@@ -157,7 +157,7 @@ class BackgroundRepository(private val context: Context) {
         open().use { BitmapFactory.decodeStream(it, null, bounds) }
         var sample = 1
         while (bounds.outWidth / (sample * 2) >= w && bounds.outHeight / (sample * 2) >= h) sample *= 2
-        val raw = open().use { BitmapFactory.decodeStream(it, null, BitmapFactory.Options().apply { inSampleSize = sample }) }
+        val raw = open().use { BitmapFactory.decodeStream(it, null, Net.showOptions().apply { inSampleSize = sample }) }
             ?: throw java.io.IOException("unreadable photo: ${info.id}")
         // Centre-crop to 16:9 at the target size.
         val scale = maxOf(w / raw.width.toFloat(), h / raw.height.toFloat())

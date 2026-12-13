@@ -147,7 +147,8 @@ class PhotoInbox(
         if (maxOf(b.outWidth, b.outHeight) < 640 || minOf(b.outWidth, b.outHeight) < 360) return "small"
         var sample = 1
         while (maxOf(b.outWidth, b.outHeight) / (sample * 2) >= MAX_SIDE) sample *= 2
-        var bmp = BitmapFactory.decodeFile(f.path, BitmapFactory.Options().apply { inSampleSize = sample }) ?: return "image"
+        // Stored in sRGB: the saved JPEG then carries no colour profile for every later decode (and other TVs) to undo.
+        var bmp = BitmapFactory.decodeFile(f.path, Net.showOptions().apply { inSampleSize = sample }) ?: return "image"
         val rot = when (runCatching { ExifInterface(f.path).getAttributeInt(ExifInterface.TAG_ORIENTATION, 1) }.getOrDefault(1)) {
             ExifInterface.ORIENTATION_ROTATE_90 -> 90f; ExifInterface.ORIENTATION_ROTATE_180 -> 180f; ExifInterface.ORIENTATION_ROTATE_270 -> 270f; else -> 0f
         }
