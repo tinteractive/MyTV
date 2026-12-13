@@ -29,7 +29,7 @@ object Backup {
         // boot, without the viewer choosing them there (and without the second OK for the careful ones).
         "cleanedUp",
         // Buttons taught to MyTV: the codes belong to this TV's remote. Where the focus was, and what Continue watching saw.
-        "appsKey", "sourcesKey", "homeFocus", "cwSeen")
+        "appsKey", "sourcesKey", "appsScan", "sourcesScan", "homeFocus", "cwSeen")
 
     private fun skip(k: String) = k.substringBefore('@').let { it in THIS_TV_ONLY || it.startsWith("keycode_") } || k.startsWith("wx:")
 
