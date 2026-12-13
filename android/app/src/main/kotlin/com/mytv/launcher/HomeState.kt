@@ -472,10 +472,11 @@ class HomeState(private val context: Context, private val scope: CoroutineScope)
         HomeWatch.learnKey = null
         if (target == null || learning == target) { learning = null; return }
         learning = target
-        HomeWatch.learnKey = { code ->
+        HomeWatch.learnKey = { code, scan ->
             when (target) {
-                "sources" -> prefs.sourcesKey = code
-                "apps" -> prefs.appsKey = code
+                // With the scan code: on some remotes (Philips) two buttons share one key code.
+                "sources" -> { prefs.sourcesKey = code; prefs.sourcesScan = scan }
+                "apps" -> { prefs.appsKey = code; prefs.appsScan = scan }
                 else -> prefs.setColorCode(target, code)
             }
             learning = null; remoteTick++

@@ -243,6 +243,11 @@ class Prefs(private val context: Context) {
         get() = int("sourcesKey", -1)
         set(v) = sp.edit().putInt(p("sourcesKey"), v).apply()
 
+    /** The scan code of the taught Sources button; -1 = any (the key code alone decides). */
+    var sourcesScan: Int
+        get() = int("sourcesScan", -1)
+        set(v) = sp.edit().putInt(p("sourcesScan"), v).apply()
+
     /** The remote's Apps button opens MyTV's All apps (off: the TV's own). */
     var appsButton: Boolean
         get() = bool("appsButton", true)
@@ -252,6 +257,11 @@ class Prefs(private val context: Context) {
     var appsKey: Int
         get() = int("appsKey", -1)
         set(v) = sp.edit().putInt(p("appsKey"), v).apply()
+
+    /** The scan code of the taught Apps button; -1 = any (the key code alone decides). */
+    var appsScan: Int
+        get() = int("appsScan", -1)
+        set(v) = sp.edit().putInt(p("appsScan"), v).apply()
 
     /** What a coloured button ("red", "green", "yellow", "blue") does on MyTV's home screen: a button choice, or "none". */
     fun colorAction(color: String): String = str("key_$color", null) ?: "none"

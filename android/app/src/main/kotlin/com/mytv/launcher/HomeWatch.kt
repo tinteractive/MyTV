@@ -185,8 +185,6 @@ class HomeWatch : AccessibilityService() {
      * - Home, only while the viewer opened the TV's own home screen from MyTV: a Home press there sends no window
      *   event, so the key itself brings MyTV back.
      */
-    // KEYCODE_ALL_APPS is a constant compiled in; on Android 8 (API 26/27) that key simply never arrives.
-    @android.annotation.SuppressLint("InlinedApi")
     override fun onKeyEvent(event: KeyEvent): Boolean {
         // The pairing-code box (Wireless debugging) is on screen: its keys go to it.
         if (PairPad.onKey(event)) return true
@@ -194,13 +192,14 @@ class HomeWatch : AccessibilityService() {
         // MyTV's settings are learning the Sources button: the next key that is not for moving around is the one.
         learnKey?.let { report ->
             if (code !in NOT_LEARNED) {
-                if (event.action == KeyEvent.ACTION_UP) { learnKey = null; main.post { report(code) } }
+                if (event.action == KeyEvent.ACTION_UP) { learnKey = null; val scan = event.scanCode; main.post { report(code, scan) } }
                 return true
             }
         }
         val sp = getSharedPreferences("mytv", MODE_PRIVATE)
         // Apps button: MyTV's All apps (in MyTV; from another app MyTV comes to the front with it).
-        val apps = code == KeyEvent.KEYCODE_ALL_APPS || code == sp.getInt("appsKey", -1)
+        val scan = event.scanCode
+        val apps = RemoteCodes.isApps(code, scan, sp.getInt("appsKey", -1), sp.getInt("appsScan", RemoteCodes.ANY_SCAN))
         if (apps && sp.getBoolean("appsButton", true) && !CrashGuard.standingAside(this)) {
             if (event.action == KeyEvent.ACTION_UP && event.repeatCount == 0) {
                 Log.i("MyTV", "Apps button -> MyTV's All apps")
@@ -211,7 +210,7 @@ class HomeWatch : AccessibilityService() {
             }
             return true
         }
-        val sources = code == KeyEvent.KEYCODE_TV_INPUT || code == sp.getInt("sourcesKey", -1)
+        val sources = RemoteCodes.isSources(code, scan, sp.getInt("sourcesKey", -1), sp.getInt("sourcesScan", RemoteCodes.ANY_SCAN), philips)
         if (sources && sp.getBoolean("sourcesButton", true) && !CrashGuard.standingAside(this)) {
             if (event.action == KeyEvent.ACTION_UP && event.repeatCount == 0) {
                 // MyTV in front: its Sources sheet. Another app playing: only the Sources, over that app.
@@ -261,8 +260,10 @@ class HomeWatch : AccessibilityService() {
         /** The bound helper, for windows it draws over other apps (the pairing-code box). */
         val service: android.accessibilityservice.AccessibilityService? get() = instance
         @Volatile private var watchingHome = false
-        /** Set by MyTV's settings while learning the Sources button: gets the code of the next key pressed. */
-        @Volatile var learnKey: ((Int) -> Unit)? = null
+        /** Set by MyTV's settings while learning a button: gets the key code and scan code of the next key pressed. */
+        @Volatile var learnKey: ((Int, Int) -> Unit)? = null
+        /** A Philips (TPV) TV: its Sources button is known by its scan code ([RemoteCodes]). */
+        private val philips by lazy { RemoteCodes.isPhilips(android.os.Build.MANUFACTURER, android.os.Build.BRAND) }
         /** Keys never taken as the Sources button: moving around, OK, Back, Home, volume and power. */
         private val NOT_LEARNED = setOf(
             KeyEvent.KEYCODE_DPAD_UP, KeyEvent.KEYCODE_DPAD_DOWN, KeyEvent.KEYCODE_DPAD_LEFT, KeyEvent.KEYCODE_DPAD_RIGHT,
