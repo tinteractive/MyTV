@@ -95,14 +95,28 @@ object LocalAdb {
      */
     fun push(file: File, remote: String) { session({}, 0, prompt = false) { it.push(file, remote) } }
 
+    /** Port 5555 answered but has not approved MyTV's key, and no question may be asked. */
+    private class NotApprovedPlain(msg: String) : NotApproved(msg)
+
     @Synchronized
-    private fun <T> session(onApprovalNeeded: () -> Unit, approvalTimeoutMs: Int, prompt: Boolean, work: (Conn) -> T): T {
+    private fun <T> session(onApprovalNeeded: () -> Unit, approvalTimeoutMs: Int, prompt: Boolean, work: (Conn) -> T): T = try {
+        attempt(onApprovalNeeded, approvalTimeoutMs, prompt, viaTls = false, work)
+    } catch (e: NotApprovedPlain) {
+        // Network debugging is on but never approved MyTV (or its approval was revoked): a Wireless debugging pairing
+        // is an approval of its own, so try once over that before giving up.
+        if (!wirelessPaired()) throw e
+        android.util.Log.i("MyTV", "adb: port 5555 has not approved MyTV, trying Wireless debugging")
+        attempt(onApprovalNeeded, approvalTimeoutMs, prompt, viaTls = true, work)
+    }
+
+    private fun <T> attempt(onApprovalNeeded: () -> Unit, approvalTimeoutMs: Int, prompt: Boolean, viaTls: Boolean, work: (Conn) -> T): T {
         var socket = Socket()
         var keySent = false
         try {
             var tls: AdbTls.Found? = null
-            try { socket.connect(InetSocketAddress("127.0.0.1", PORT), 3000) } catch (e: IOException) {
-                // No Network debugging: Wireless debugging, when MyTV is paired.
+            val plain = !viaTls && try { socket.connect(InetSocketAddress("127.0.0.1", PORT), 3000); true } catch (e: IOException) { false }
+            if (!plain) {
+                // No Network debugging (or it did not approve MyTV): Wireless debugging, when MyTV is paired.
                 tls = tlsPort() ?: throw NotAvailable("adb port closed")
                 if (android.os.Build.VERSION.SDK_INT < 30) throw NotAvailable("adb port closed")
                 runCatching { socket.close() }
@@ -139,7 +153,7 @@ object LocalAdb {
                     AUTH -> if (m.a0 == AUTH_TOKEN) {
                         // A real adb token is 20 bytes; anything else (another app on this port) is not signed.
                         if (!signed && m.data.size == 20) { signed = true; send(out, AUTH, AUTH_SIGNATURE, 0, sign(m.data)) }
-                        else if (!prompt) throw NotApproved("not approved yet")
+                        else if (!prompt) throw if (tls == null) NotApprovedPlain("not approved yet") else NotApproved("not approved yet")
                         else if (!keySent) {
                             keySent = true
                             send(out, AUTH, AUTH_RSAPUBLICKEY, 0, publicKey())
