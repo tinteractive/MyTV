@@ -141,6 +141,7 @@ class MainActivity : ComponentActivity() {
         lifecycleScope.launch {
             delay(800)
             com.mytv.launcher.data.SystemAccess.repairHomeWatch(this@MainActivity)
+            com.mytv.launcher.data.MediaApps.keepFollowing(this@MainActivity)   // history on; listener dropped: ask Android again
             HomeWatchGuard.schedule(this@MainActivity)
             com.mytv.launcher.data.TvLink.start(this@MainActivity)   // linked TVs can take over this TV's settings (new address: new listener)
             // Only at a start (MyTV started, TV switched on); a Home press is someone using the TV.

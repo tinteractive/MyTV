@@ -43,7 +43,7 @@ object History {
     /** Set while the home screen is in front: the row refreshes as soon as something is kept or removed. */
     @Volatile var onChange: (() -> Unit)? = null
 
-    /** Starts following the media sessions; called by [MediaListener] once Android has connected it. */
+    /** Starts following the media sessions: when Android connects [MediaListener], and while MyTV has the access. */
     fun start(c: Context) {
         if (thread != null) return
         val app = c.applicationContext
@@ -55,7 +55,7 @@ object History {
         runCatching {
             msm.addOnActiveSessionsChangedListener(l, MediaApps.component(app), h)
             h.post { runCatching { follow(app, h, msm.getActiveSessions(MediaApps.component(app))) } }
-        }.onFailure { Log.w("MyTV", "history: $it") }
+        }.onFailure { Log.w("MyTV", "history: $it"); stop(app) }   // not following: a later start may try again
     }
 
     fun stop(c: Context) {

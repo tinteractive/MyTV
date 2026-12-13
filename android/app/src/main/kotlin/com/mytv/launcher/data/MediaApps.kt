@@ -18,11 +18,21 @@ import android.util.Log
  */
 class MediaListener : NotificationListenerService() {
     override fun onListenerConnected() {
+        connected = true
         History.start(this)
         // Android binds this listener again after a crash or force stop: a second way back for the Home-button helper.
         SystemAccess.repairHomeWatch(this)
     }
-    override fun onListenerDisconnected() { History.stop(this) }
+    override fun onListenerDisconnected() {
+        connected = false
+        // Only a withdrawn access ends the history: while it stays on, the sessions remain readable from the app itself.
+        if (MediaApps.allowed(this)) MediaApps.keepFollowing(this) else History.stop(this)
+    }
+
+    companion object {
+        /** Android has this listener connected right now. */
+        @Volatile var connected = false
+    }
 }
 
 /**
@@ -44,6 +54,17 @@ object MediaApps {
         Settings.Secure.putString(c.contentResolver, LISTENERS, (cur + component(c).flattenToString()).distinct().joinToString(":"))
         true
     }.getOrElse { Log.w("MyTV", "notification access: $it"); false }
+
+    /**
+     * With the access on: keeps MyTV's history following the sessions (getActiveSessions works with this component's
+     * name while Android has the listener unbound) and asks Android to connect the listener again. Main thread.
+     */
+    fun keepFollowing(c: Context) {
+        if (!allowed(c)) return
+        History.start(c)      // a no-op while it runs
+        if (!MediaListener.connected) runCatching { NotificationListenerService.requestRebind(component(c)) }
+            .onFailure { Log.w("MyTV", "notification listener rebind: $it") }
+    }
 
     fun openSettings(c: Context) {
         Net.startFirst(c, Intent("android.settings.ACTION_NOTIFICATION_LISTENER_SETTINGS"), SystemAccess.androidTvSettings())
