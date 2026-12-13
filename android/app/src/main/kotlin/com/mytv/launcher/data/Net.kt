@@ -65,6 +65,16 @@ object Net {
         } finally { c.disconnect() }
     }
 
+    /**
+     * Options for decoding a picture that will be shown: converted to sRGB once, while decoding. A photo with a colour
+     * profile (Display P3 from a phone, Adobe RGB) otherwise keeps it, and the GPU converts the whole picture again on
+     * every frame it is drawn: many late frames on a weak TV GPU (seen by CleanYourTV on a Mali TV).
+     */
+    fun showOptions(): BitmapFactory.Options = BitmapFactory.Options().apply {
+        // Looked up here, not when Net loads: ColorSpace.get keeps its own instances, and plain JVM tests use Net.
+        inPreferredColorSpace = android.graphics.ColorSpace.get(android.graphics.ColorSpace.Named.SRGB)
+    }
+
     /** Decodes an image so its longest side is about [maxPx]; refuses absurd sizes (e.g. 100×100 000). */
     fun decodeSampled(bytes: ByteArray, maxPx: Int): ImageBitmap? {
         val o = BitmapFactory.Options().apply { inJustDecodeBounds = true }
@@ -72,7 +82,7 @@ object Net {
         val side = maxOf(o.outWidth, o.outHeight)
         if (side <= 0 || side > 8192) return null
         var s = 1; while (side / (s * 2) >= maxPx) s *= 2
-        return BitmapFactory.decodeByteArray(bytes, 0, bytes.size, BitmapFactory.Options().apply { inSampleSize = s })?.asImageBitmap()
+        return BitmapFactory.decodeByteArray(bytes, 0, bytes.size, showOptions().apply { inSampleSize = s })?.asImageBitmap()
     }
 
     /** A bitmap from another app scaled down to [maxPx] (the original stays theirs). */
