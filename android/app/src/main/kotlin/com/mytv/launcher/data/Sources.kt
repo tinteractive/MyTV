@@ -44,11 +44,10 @@ object Sources {
         fun state(i: TvInputInfo) = runCatching { tim.getInputState(i.id) }.getOrDefault(TvInputManager.INPUT_STATE_DISCONNECTED)
         val analog = setOf(TvInputInfo.TYPE_COMPONENT, TvInputInfo.TYPE_COMPOSITE, TvInputInfo.TYPE_SCART, TvInputInfo.TYPE_SVIDEO,
             TvInputInfo.TYPE_VGA, TvInputInfo.TYPE_DVI)
-        // Hidden in the TV's own settings (Inputs): left out here too, also a device on a hidden port.
-        fun hidden(i: TvInputInfo) = runCatching { i.isHidden(c) }.getOrDefault(false)
-        val shown = all.filterNot { i -> hidden(i) || i.parentId?.let { byId[it] }?.let { hidden(it) } == true }
-        val withChild = shown.mapNotNull { it.parentId }.toSet()
-        val inputs = shown.filter { it.isPassthroughInput && it.id !in withChild }.mapNotNull { i ->
+        val hidden = all.filter { runCatching { it.isHidden(c) }.getOrDefault(false) }.map { it.id }.toSet()
+        val visible = all.filter { shown(it.id, it.parentId, hidden) }
+        val withChild = visible.mapNotNull { it.parentId }.toSet()
+        val inputs = visible.filter { it.isPassthroughInput && it.id !in withChild }.mapNotNull { i ->
             val parent = i.parentId?.let { byId[it] }
             val type = if (parent != null) TvInputInfo.TYPE_HDMI else i.type
             val st = state(i)
@@ -65,6 +64,9 @@ object Sources {
         }.sortedWith(compareBy({ it.state != TvInputManager.INPUT_STATE_CONNECTED }, { it.port ?: it.name }))
         inputs + listOfNotNull(liveIntent(c)?.let { Source(LIVE_TV, "", null, TvInputInfo.TYPE_TUNER, TvInputManager.INPUT_STATE_CONNECTED, false) })
     }.onFailure { Log.w("MyTV", "inputs: $it") }.getOrDefault(emptyList())
+
+    /** Hidden in the TV's own settings (Inputs): left out here too, also a device on a hidden port. Pure, unit-tested. */
+    internal fun shown(id: String, parentId: String?, hidden: Set<String>): Boolean = id !in hidden && (parentId == null || parentId !in hidden)
 
     fun open(c: Context, s: Source): Boolean {
         if (s.id == LIVE_TV) return Net.startFirst(c, liveIntent(c))
