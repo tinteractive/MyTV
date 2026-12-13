@@ -4,7 +4,7 @@ MyTV Launcher is a native Android app in Kotlin with Jetpack Compose (foundation
 the APK small and the home screen fast on older TVs). How it is put together: [ARCHITECTURE.md](ARCHITECTURE.md).
 
 - **Application id:** `com.tinteractive.mytv`. The code package is `com.mytv.launcher`.
-- **SDK levels:** minSdk 26 (Android 8.0), targetSdk 36, compileSdk 37.
+- **SDK levels:** minSdk 26 (Android 8.0), targetSdk 36, compileSdk 37.1.
 - **Developed and tested on:** a Philips 2021/22 UHD Android TV (Android 11, 32-bit, 1920×1080 at density 320).
 
 ## Layout of the repository
@@ -25,7 +25,7 @@ the APK small and the home screen fast on older TVs). How it is put together: [A
 
 ## Build and check
 
-You need JDK 17 or newer and the Android SDK (platform 37). Put the SDK path in `android/local.properties`
+You need JDK 17 or newer and the Android SDK (platform 37.1). Put the SDK path in `android/local.properties`
 (`sdk.dir=…`) or set `ANDROID_HOME`. The Gradle wrapper and plugin versions are pinned in the project.
 
 ```
