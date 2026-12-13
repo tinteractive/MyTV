@@ -1,22 +1,23 @@
 version: 2
 updates:
+  # Once a month, everything in one pull request: the Dependabot checksums workflow adds the new checksums, so the
+  # pull request only needs a look and a merge.
   - package-ecosystem: gradle
     directory: /android
     schedule:
-      interval: weekly
+      interval: monthly
     open-pull-requests-limit: 5
     groups:
-      # Compose, AndroidX and the Android Gradle plugin move together.
-      android:
+      gradle:
         patterns:
-          - "androidx.*"
-          - "com.android.*"
-      kotlin:
-        patterns:
-          - "org.jetbrains.kotlin*"
+          - "*"
 
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: weekly
+      interval: monthly
     open-pull-requests-limit: 3
+    groups:
+      actions:
+        patterns:
+          - "*"

@@ -21,10 +21,11 @@ import java.io.File
  * MyTV's own "continue watching" for apps that publish nothing to Android's Watch Next (YouTube, Plex, …).
  * Follows the media sessions MyTV may already read ("notification access"), like tvOS-Launcher does; the counting
  * rules: a title counts after a minute of playing *and* once the app's own position is past a minute
- * (so previews that start by themselves while browsing do not). One entry per app and title, per profile, at most
- * [MAX], kept [KEEP_DAYS] days, dropped when watched to the end. Stored only on the TV (files/history.json and small
- * covers). Music (a track with an album) and live TV (no duration) are not kept. One thing goes online: for a
- * YouTube video its title and channel are sent to YouTube once, to find the video again ([findYouTubeId]).
+ * (so previews that start by themselves while browsing do not). One entry per app and title (and per show, see
+ * [WatchRules.showOf]), per profile, at most [MAX], kept [KEEP_DAYS] days, dropped when watched to the end. Stored
+ * only on the TV (files/history.json and small covers). Music (a track with an album) and live TV (no duration) are
+ * not kept. One thing goes online: for a YouTube video its title and channel are sent to YouTube once, to find the
+ * video again ([findYouTubeId]).
  */
 object History {
     private const val MAX = 20
@@ -162,11 +163,13 @@ object History {
         val key = "$who|$pkg|$title"
         val all = read(c)
         val old = all.firstOrNull { it.optString("key") == key }
-        val list = all.filter { it.optString("key") != key }.toMutableList()
+        val sub = (md.getString(MediaMetadata.METADATA_KEY_ARTIST) ?: md.getString(MediaMetadata.METADATA_KEY_DISPLAY_SUBTITLE) ?: "").takeIf { it != title } ?: ""
+        // This episode replaces any other of the same show: the row shows where the viewer is now.
+        val show = WatchRules.showOf(title, sub)
+        val list = all.filter { it.optString("key") != key && !sameShow(it, who, pkg, show) }.toMutableList()
         if (position < duration * 95 / 100) {       // the last 5 % (credits): watched, no longer "continue"
             val uris = listOf(MediaMetadata.METADATA_KEY_MEDIA_URI, MediaMetadata.METADATA_KEY_ART_URI, MediaMetadata.METADATA_KEY_ALBUM_ART_URI,
                 MediaMetadata.METADATA_KEY_DISPLAY_ICON_URI, MediaMetadata.METADATA_KEY_MEDIA_ID).mapNotNull { md.getString(it) }
-            val sub = (md.getString(MediaMetadata.METADATA_KEY_ARTIST) ?: md.getString(MediaMetadata.METADATA_KEY_DISPLAY_SUBTITLE) ?: "").takeIf { it != title } ?: ""
             val ytId = uris.firstNotNullOfOrNull { u -> YT_ID.find(u)?.groupValues?.get(1) }
                 ?: md.getString(MediaMetadata.METADATA_KEY_MEDIA_ID)?.takeIf { Regex("[A-Za-z0-9_-]{11}").matches(it) && "youtube" in pkg }
                 ?: old?.optString("yt")?.takeIf { it.isNotEmpty() }
@@ -184,6 +187,10 @@ object History {
         Log.i("MyTV", "history: kept an item of $pkg (${list.size} in total)")
         write(c, list.take(MAX))
     }
+
+    /** Whether entry [o] is an episode of [show] (null: unknown, never) in [pkg] for profile [who]. */
+    private fun sameShow(o: JSONObject, who: String, pkg: String, show: String?) = show != null &&
+        o.optString("who") == who && o.optString("pkg") == pkg && WatchRules.showOf(o.optString("title"), o.optString("sub")) == show
 
     private const val BROWSER = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36"
 
@@ -258,14 +265,16 @@ object History {
         name
     }.getOrNull()
 
-    /** This profile's entries, newest first; only apps that are still installed. */
+    /**
+     * This profile's entries, newest first, one per show (entries kept before that rule may still hold several).
+     * Apps that are gone are left out by [WatchNext.load], like every card that cannot be opened.
+     */
     fun load(c: Context): List<WatchItem> {
         val cutoff = System.currentTimeMillis() - KEEP_DAYS * 24 * 3600 * 1000
-        val who = profile(c); val pm = c.packageManager
+        val who = profile(c)
         lookUpMissing(c)
-        return read(c).filter { it.optLong("at") > cutoff && it.optString("who") == who }.mapNotNull { o ->
+        return read(c).filter { it.optLong("at") > cutoff && it.optString("who") == who }.map { o ->
             val pkg = o.optString("pkg")
-            if (pm.getLeanbackLaunchIntentForPackage(pkg) == null && pm.getLaunchIntentForPackage(pkg) == null) return@mapNotNull null
             val pos = o.optLong("pos"); val dur = o.optLong("dur")
             val cover = o.optString("cover").takeIf { it.isNotEmpty() }?.let { Uri.fromFile(File(coverDir(c), it)).toString() }
             val yt = o.optString("yt").ifBlank { null }
@@ -274,7 +283,7 @@ object History {
                 cover ?: o.optString("art").ifBlank { null } ?: yt?.let { "https://i.ytimg.com/vi/$it/mqdefault.jpg" },
                 youtube(pkg, o.optString("yt"), pos) ?: linkIntent(pkg, o.optString("link")), if (dur > 0) (pos.toFloat() / dur).coerceIn(0f, 1f) else null, o.optLong("at"),
                 historyKey = o.optString("key"))
-        }
+        }.let(WatchRules::onePerShow)
     }
 
     /** YouTube entries whose video is not known yet, when their next try is due. Called off the main thread. */
@@ -301,8 +310,13 @@ object History {
     /** Apps with something in MyTV's own history (any profile). */
     fun apps(c: Context): List<String> = read(c).map { it.optString("pkg") }.distinct()
 
-    /** "Remove from the row". */
-    @Synchronized fun remove(c: Context, key: String) = write(c, read(c).filter { it.optString("key") != key })
+    /** "Remove from the row", with the older episodes of the same show (else the one before would take its place). */
+    @Synchronized fun remove(c: Context, key: String) {
+        val all = read(c)
+        val gone = all.firstOrNull { it.optString("key") == key }
+        val show = gone?.let { WatchRules.showOf(it.optString("title"), it.optString("sub")) }
+        write(c, all.filter { it.optString("key") != key && !(gone != null && sameShow(it, gone.optString("who"), gone.optString("pkg"), show)) })
+    }
 
     /** Whether [uri] is one of MyTV's own covers (the only local files the row may read). */
     fun isCover(c: Context, uri: Uri) = uri.scheme == "file" && uri.path?.let { File(it).canonicalFile.parentFile == coverDir(c).canonicalFile } == true

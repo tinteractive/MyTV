@@ -4,7 +4,7 @@ MyTV Launcher is a native Android app in Kotlin with Jetpack Compose (foundation
 the APK small and the home screen fast on older TVs). How it is put together: [ARCHITECTURE.md](ARCHITECTURE.md).
 
 - **Application id:** `com.tinteractive.mytv`. The code package is `com.mytv.launcher`.
-- **SDK levels:** minSdk 26 (Android 8.0), targetSdk 36, compileSdk 37.
+- **SDK levels:** minSdk 26 (Android 8.0), targetSdk 36, compileSdk 37.1.
 - **Developed and tested on:** a Philips 2021/22 UHD Android TV (Android 11, 32-bit, 1920×1080 at density 320).
 
 ## Layout of the repository
@@ -16,16 +16,17 @@ the APK small and the home screen fast on older TVs). How it is put together: [A
 | `tools/strings.py`, `tools/strings/` | All texts in every language; writes the `strings.xml` files |
 | `tools/check_subtitles.py` | Checks that every setting's explanation fits on one line |
 | `tools/photos.py` | Add, check and publish photos of the online photo set |
+| `tools/verification_metadata.py` | Finishes the dependency checksums after Gradle wrote them (aapt2 for every system, comments) |
 | `tools/tv.sh` | Build, install, launch, screenshot and key helper for a TV on your network (reads `.env`) |
 | `tools/release.sh`, `tools/play-bundle.sh`, `tools/releases.json` | Publishing a release and its notes; maintainer only |
 | `install/` | The installers for Windows (`windows.ps1`) and macOS / Linux (`install.sh`) |
 | `docs/` | This file, architecture, installing (`INSTALL.md`), privacy, features, recovery, credits, the install page (`index.html`) and `screenshots/` |
 | `AGENTS.md` | Instructions for AI coding agents that install MyTV or work on the code |
-| `.github/` | CI workflow, Dependabot, issue forms, pull request template |
+| `.github/` | CI and Dependabot checksums workflows, Dependabot, issue forms, pull request template |
 
 ## Build and check
 
-You need JDK 17 or newer and the Android SDK (platform 37). Put the SDK path in `android/local.properties`
+You need JDK 17 or newer and the Android SDK (platform 37.1). Put the SDK path in `android/local.properties`
 (`sdk.dir=…`) or set `ANDROID_HOME`. The Gradle wrapper and plugin versions are pinned in the project.
 
 ```
@@ -46,14 +47,16 @@ cd android
 - **Lint** fails on errors; deliberate exceptions are in `android/app/lint.xml`, each with its reason.
 - **detekt** fails on new findings; the ones that existed when it was added are in `android/app/detekt-baseline.xml`.
 - **Dependency verification:** every library and plugin Gradle downloads must match its SHA-256 in
-  `android/gradle/verification-metadata.xml`, so a swapped file on a repository fails the build. After changing a
-  version (also in a Dependabot pull request, which does not do this itself), write the checksums again and review
-  the diff:
+  `android/gradle/verification-metadata.xml`, so a swapped file on a repository fails the build. Dependabot (once a
+  month, one pull request) cannot update that file itself: the *Dependabot checksums* workflow adds the new
+  checksums to its pull request and starts CI again. After changing a version yourself, write the checksums again
+  and review the diff:
   ```
   ./gradlew --rerun-tasks --write-verification-metadata sha256 :app:testGithubDebugUnitTest :app:testPlayDebugUnitTest     :app:lintGithubDebug :app:lintPlayDebug detekt :app:assembleGithubRelease :app:assemblePlayRelease
+  python tools/verification_metadata.py
   ```
-  Gradle only writes what your own computer downloads: after a new Android Gradle plugin, also add the `aapt2` jars
-  of the other operating systems (`-linux`, `-osx`, `-windows`; SHA-256 of the files on dl.google.com).
+  Gradle only writes what your own computer downloads and drops the file's comments; the script adds the `aapt2`
+  jars of the other operating systems (checked against the SHA-1 on dl.google.com) and puts the comments back.
   Fix a finding instead of adding it to the baseline.
 
 ## Two editions
