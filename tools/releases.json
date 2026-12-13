@@ -1,5 +1,111 @@
 [
   {
+    "version": "2026.12.1",
+    "code": 2026120001,
+    "date": "2026-12-13",
+    "notes": [
+      {
+        "tag": "improved",
+        "en": "The Home button opens MyTV at once, without the TV's own home screen showing first. Also when you hold it down",
+        "nl": "De Home-knop opent MyTV meteen, zonder dat eerst het eigen startscherm van de tv verschijnt. Ook als je hem lang indrukt",
+        "fr": "Le bouton Accueil ouvre MyTV aussitôt, sans que l’écran d’accueil du téléviseur apparaisse d’abord. Même en le maintenant enfoncé",
+        "de": "Die Home-Taste öffnet MyTV sofort, ohne dass zuerst der eigene Startbildschirm des Fernsehers erscheint. Auch wenn du sie gedrückt hältst",
+        "es": "El botón Inicio abre MyTV al momento, sin que aparezca antes la pantalla de inicio de la tele. También si lo mantienes pulsado",
+        "pt": "O botão Início abre o MyTV de imediato, sem que apareça primeiro o ecrã inicial da TV. Também se o mantiver premido"
+      },
+      {
+        "tag": "improved",
+        "en": "Philips: the Sources button on the remote opens MyTV's sources at once. No need to teach it first",
+        "nl": "Philips: de bronnenknop van de afstandsbediening opent meteen de bronnen van MyTV. Je hoeft hem niet meer eerst te leren",
+        "fr": "Philips : le bouton Sources de la télécommande ouvre aussitôt les sources de MyTV. Plus besoin de l’apprendre d’abord",
+        "de": "Philips: Die Quellen-Taste der Fernbedienung öffnet sofort die Quellen von MyTV. Du musst sie nicht mehr zuerst anlernen",
+        "es": "Philips: el botón Fuentes del mando abre al momento las fuentes de MyTV. Ya no hace falta enseñárselo antes",
+        "pt": "Philips: o botão Fontes do comando abre de imediato as fontes do MyTV. Já não é preciso ensiná-lo primeiro"
+      },
+      {
+        "tag": "improved",
+        "en": "Quiet hours: turn the volume up too far and it goes back to the maximum at once, not after a few seconds",
+        "nl": "Stille uren: zet je het volume te hard, dan gaat het meteen terug naar het maximum, niet pas na een paar seconden",
+        "fr": "Heures calmes : si vous montez trop le volume, il revient aussitôt au maximum, et non après quelques secondes",
+        "de": "Ruhezeiten: Drehst du zu laut auf, geht die Lautstärke sofort auf das Maximum zurück, nicht erst nach ein paar Sekunden",
+        "es": "Horas de silencio: si subes demasiado el volumen, vuelve al momento al máximo, no al cabo de unos segundos",
+        "pt": "Horas de silêncio: se aumentar demasiado o volume, volta de imediato ao máximo, e não após alguns segundos"
+      },
+      {
+        "tag": "improved",
+        "en": "Continue watching tidies itself: what you finished or have not watched for two months disappears, so do cards of apps that are gone, and a series shows only one card",
+        "nl": "Verder kijken ruimt zichzelf op: wat je hebt uitgekeken of al twee maanden niet hebt bekeken verdwijnt, net als kaarten van apps die er niet meer zijn, en van een serie zie je nog maar één kaart",
+        "fr": "Reprendre se range tout seul : ce que vous avez fini ou pas regardé depuis deux mois disparaît, tout comme les cartes d’applis supprimées, et une série n’a plus qu’une carte",
+        "de": "Weiterschauen räumt sich selbst auf: Was du zu Ende gesehen oder seit zwei Monaten nicht gesehen hast, verschwindet, ebenso Karten von Apps, die es nicht mehr gibt, und eine Serie hat nur noch eine Karte",
+        "es": "Seguir viendo se ordena solo: lo que terminaste o no ves desde hace dos meses desaparece, igual que las tarjetas de apps que ya no están, y cada serie tiene una sola tarjeta",
+        "pt": "Continuar a ver arruma-se sozinho: o que terminou ou não vê há dois meses desaparece, tal como os cartões de apps que já não existem, e cada série tem só um cartão"
+      },
+      {
+        "tag": "improved",
+        "en": "Continue watching remembers more reliably what you watched in apps",
+        "nl": "Verder kijken onthoudt betrouwbaarder wat je in apps hebt gekeken",
+        "fr": "Reprendre retient plus fiablement ce que vous avez regardé dans les applis",
+        "de": "Weiterschauen merkt sich zuverlässiger, was du in Apps gesehen hast",
+        "es": "Seguir viendo recuerda mejor lo que has visto en las apps",
+        "pt": "Continuar a ver lembra-se melhor do que viu nas apps"
+      },
+      {
+        "tag": "improved",
+        "en": "Your own photos from a phone are shown more smoothly",
+        "nl": "Eigen foto's van je telefoon worden soepeler getoond",
+        "fr": "Vos photos prises avec un téléphone s’affichent plus en douceur",
+        "de": "Eigene Fotos vom Handy werden flüssiger angezeigt",
+        "es": "Tus fotos del móvil se muestran con más fluidez",
+        "pt": "As suas fotos do telemóvel são mostradas com mais fluidez"
+      },
+      {
+        "tag": "improved",
+        "en": "Sources: inputs you hid in the TV's settings are no longer listed",
+        "nl": "Bronnen: ingangen die je in de instellingen van de tv hebt verborgen, staan er niet meer bij",
+        "fr": "Sources : les entrées masquées dans les réglages du téléviseur n’apparaissent plus",
+        "de": "Quellen: Eingänge, die du in den Einstellungen des Fernsehers ausgeblendet hast, erscheinen nicht mehr",
+        "es": "Fuentes: las entradas que ocultaste en los ajustes de la tele ya no aparecen",
+        "pt": "Fontes: as entradas que ocultou nas definições da TV já não aparecem"
+      },
+      {
+        "tag": "improved",
+        "en": "App names change along when you change the TV's language",
+        "nl": "App-namen veranderen mee als je de taal van de tv wijzigt",
+        "fr": "Les noms des applis suivent la langue du téléviseur quand vous la changez",
+        "de": "App-Namen ändern sich mit, wenn du die Sprache des Fernsehers wechselst",
+        "es": "Los nombres de las apps cambian contigo al cambiar el idioma de la tele",
+        "pt": "Os nomes das apps mudam quando muda o idioma da TV"
+      },
+      {
+        "tag": "improved",
+        "en": "Apps with a square picture are no longer stretched; you see their icon with the name",
+        "nl": "Apps met een vierkant plaatje worden niet meer uitgerekt; je ziet hun pictogram met de naam",
+        "fr": "Les applis avec une image carrée ne sont plus étirées : vous voyez leur icône avec le nom",
+        "de": "Apps mit einem quadratischen Bild werden nicht mehr gestreckt; du siehst ihr Symbol mit dem Namen",
+        "es": "Las apps con una imagen cuadrada ya no se estiran: ves su icono con el nombre",
+        "pt": "As apps com uma imagem quadrada já não são esticadas: vê o seu ícone com o nome"
+      },
+      {
+        "tag": "fixed",
+        "en": "Installing updates and Clean up work in more situations",
+        "nl": "Updates installeren en Opschonen werken in meer situaties",
+        "fr": "L’installation des mises à jour et Nettoyer fonctionnent dans plus de situations",
+        "de": "Updates installieren und Aufräumen funktionieren in mehr Situationen",
+        "es": "Instalar actualizaciones y Limpiar funcionan en más situaciones",
+        "pt": "Instalar atualizações e Limpar funcionam em mais situações"
+      },
+      {
+        "tag": "fixed",
+        "en": "If MyTV keeps getting stuck while you had switched off the TV's own home screen, MyTV switches it back on, so the TV stays usable",
+        "nl": "Loopt MyTV steeds vast terwijl je het eigen startscherm van de tv had uitgezet, dan zet MyTV dat weer aan, zodat de tv bruikbaar blijft",
+        "fr": "Si MyTV se bloque sans cesse alors que vous aviez désactivé l’écran d’accueil du téléviseur, MyTV le réactive pour que le téléviseur reste utilisable",
+        "de": "Hängt MyTV immer wieder, während du den eigenen Startbildschirm des Fernsehers ausgeschaltet hattest, schaltet MyTV ihn wieder ein, damit der Fernseher bedienbar bleibt",
+        "es": "Si MyTV se bloquea una y otra vez y habías desactivado la pantalla de inicio de la tele, MyTV la vuelve a activar para que la tele siga funcionando",
+        "pt": "Se o MyTV bloquear repetidamente e tiver desligado o ecrã inicial da TV, o MyTV volta a ligá-lo para que a TV continue utilizável"
+      }
+    ]
+  },
+  {
     "version": "2026.11.6",
     "code": 2026110006,
     "date": "2026-11-22",

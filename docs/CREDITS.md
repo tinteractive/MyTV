@@ -36,4 +36,4 @@ The example films and music in the screenshots are open-licence works by Blender
   (Apache-2.0) and [tv-vibehack](https://github.com/Gathin23/tv-vibehack).
 - Approximate location for the weather (only city level, on the welcome screen and weather settings): [ipapi.co](https://ipapi.co).
 - QR code for adding own photos: [ZXing core](https://github.com/zxing/zxing) 3.5.4, Apache-2.0.
-- Android toolchain: AGP 9.5.1, Gradle 9.9.1, Jetpack Compose BOM 2026.09.00, AndroidX core, lifecycle, activity, exifinterface and profileinstaller (Apache-2.0).
+- Android toolchain: AGP 9.5.3, Gradle 9.9.3, Kotlin 2.5.0, Jetpack Compose BOM 2026.12.00, AndroidX core, lifecycle, activity, exifinterface and profileinstaller (Apache-2.0).

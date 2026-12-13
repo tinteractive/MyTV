@@ -3,6 +3,27 @@
 All notable changes to MyTV Launcher are listed here, newest first. Versions are `<year>.<month>.<build>`.
 The notes the app itself shows (in six languages) are in [tools/releases.json](tools/releases.json).
 
+## 2026.12.1
+
+- **Home button:** MyTV opens at once; the TV's own home screen no longer shows first, and a long press no longer
+  opens the TV's own app grid. Home is let through while MyTV stands aside after repeated crashes and during MyTV's
+  screensaver (#12).
+- **Philips:** the remote's Sources button opens MyTV's Sources without teaching it (it is recognised by its scan
+  code; the Settings button, which shares its key code, stays the TV's). A taught button now also keeps its scan code
+  (#18).
+- **Quiet hours:** the TV's own volume is limited the moment it changes, not up to 3 seconds later (#15).
+- **Continue watching:** cards apps publish also go at 95 % and after 60 days without watching; cards of apps that
+  cannot be opened are hidden; MyTV's own history keeps one card per show (#14). It keeps following the media
+  sessions when Android briefly unbinds MyTV's notification listener (#16).
+- **Photos** are decoded into sRGB, so a photo with a colour profile (Display P3 from a phone) is not converted on
+  every frame (#10).
+- **Sources:** inputs hidden in the TV's own settings are left out (#16).
+- **App names** follow a change of the TV's language; square banners count as no banner (icon and name instead) (#17).
+- **TV's own debugging connection:** when port 5555 has not approved MyTV, a Wireless debugging pairing is used (#16).
+- **Crash guard:** when it stands aside and Clean up had switched the TV's own home off, MyTV switches it back on (#16).
+- **Under the hood:** Android Gradle plugin 9.5.3, Gradle 9.9.3, Kotlin 2.5.0, Compose BOM 2026.12.00, compileSdk
+  37.1; Dependabot comes monthly and its checksums are added by a workflow.
+
 ## 2026.11.6
 
 - **Updates with one button:** with network debugging on and MyTV allowed there once, Install is the
