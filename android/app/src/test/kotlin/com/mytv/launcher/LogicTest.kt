@@ -64,5 +64,7 @@ class LogicTest {
         assertEquals("Big Buck Bunny", com.mytv.launcher.data.youTubeSearchQuery(item("com.google.android.youtube.tv", " Big Buck Bunny ")))
         assertEquals(null, com.mytv.launcher.data.youTubeSearchQuery(item("com.google.android.youtube.tv", "  ")))
         assertEquals(null, com.mytv.launcher.data.youTubeSearchQuery(item("com.plexapp.android", "Big Buck Bunny")))
+        assertEquals("https://www.youtube.com/results?search_query=Big+Buck+Bunny+%26+co",
+            com.mytv.launcher.data.youTubeSearchUrl("Big Buck Bunny & co"))
     }
 }
