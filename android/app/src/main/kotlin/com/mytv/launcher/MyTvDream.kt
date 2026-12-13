@@ -45,6 +45,14 @@ class MyTvDream : DreamService() {
         super.attachBaseContext(com.mytv.launcher.ui.withMyTvLanguage(newBase))
     }
 
+    override fun onDreamingStarted() { super.onDreamingStarted(); dreaming = true }
+    override fun onDreamingStopped() { dreaming = false; super.onDreamingStopped() }
+
+    companion object {
+        /** MyTV's screensaver is on screen: a key must reach it to end it (the Home-button helper lets Home through). */
+        @Volatile var dreaming = false
+    }
+
     override fun onAttachedToWindow() {
         super.onAttachedToWindow()
         isInteractive = false        // any key ends the screensaver

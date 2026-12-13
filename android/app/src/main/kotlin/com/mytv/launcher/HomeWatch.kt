@@ -182,8 +182,10 @@ class HomeWatch : AccessibilityService() {
      * - Sources (input) button (Android's standard key, or one the viewer taught MyTV): opens MyTV's own Sources (the TV's own source menus open through its home screen, which
      *   the Home-button helper would cover, or close by themselves). The key does not reach the TV then.
      * - Apps button (Android's standard key, or one the viewer taught MyTV): opens MyTV's All apps.
-     * - Home, only while the viewer opened the TV's own home screen from MyTV: a Home press there sends no window
-     *   event, so the key itself brings MyTV back.
+     * - Home: MyTV opens at once, so the TV's own home screen no longer shows first ([RemoteCodes.takesHome]). Where
+     *   Home is let through (standing aside, screensaver) and the viewer opened the TV's own home screen from MyTV, a
+     *   Home press there sends no window event, so the key itself brings MyTV back.
+     * On TVs that handle Home before accessibility services (Google TV) the key never arrives: the window watch stays.
      */
     override fun onKeyEvent(event: KeyEvent): Boolean {
         // The pairing-code box (Wireless debugging) is on screen: its keys go to it.
@@ -195,6 +197,15 @@ class HomeWatch : AccessibilityService() {
                 if (event.action == KeyEvent.ACTION_UP) { learnKey = null; val scan = event.scanCode; main.post { report(code, scan) } }
                 return true
             }
+        }
+        // Home: MyTV at once, on the release (a long press too: it would open the TV's own app grid otherwise).
+        if (RemoteCodes.takesHome(code, CrashGuard.standingAside(this), MyTvDream.dreaming)) {
+            if (event.action == KeyEvent.ACTION_UP) {
+                watchingHome = false
+                bypassUntil = 0L
+                main.post { SourcesOverlay.hide(); bringBack("Home pressed") }
+            }
+            return true
         }
         val sp = getSharedPreferences("mytv", MODE_PRIVATE)
         // Apps button: MyTV's All apps (in MyTV; from another app MyTV comes to the front with it).
