@@ -25,6 +25,57 @@ data class WatchItem(
 /** What to search YouTube for when the item has no working link (MyTV's history did not find the video): its title. */
 internal fun youTubeSearchQuery(item: WatchItem): String? = item.title.trim().takeIf { "youtube" in item.pkg && it.isNotEmpty() }
 
+/** The row's rules that need no Android: which cards still count as "continue", and one card per show. Unit-tested. */
+internal object WatchRules {
+    /** From here on a title counts as watched (the credits), as in MyTV's own [History]. */
+    const val WATCHED = 0.95f
+    /** Apps leave their rows for years; a card nobody touched for this long is no longer "continue". */
+    const val MAX_AGE_DAYS = 60L
+    private const val DAY_MS = 24 * 3600 * 1000L
+
+    /** Whether a card still belongs in the row at [now]. No progress ("next episode") only ages; no time (0) says nothing. */
+    fun keep(i: WatchItem, now: Long): Boolean =
+        (i.progress == null || i.progress < WATCHED) && (i.engagedAt <= 0 || now - i.engagedAt < MAX_AGE_DAYS * DAY_MS)
+
+    // Lookarounds, not \b (which treats "É" differently per Java version); accents spelled out rather than relying on
+    // Unicode case folding, which the JVM (tests) and Android's own regex engine do not handle alike.
+    private const val NB = """(?<![\p{L}\p{N}])"""
+    private const val NA = """(?![\p{L}\p{N}])"""
+    private const val EP = """(?:[EÉé]pisode|Episodio|Aflevering|Afl|Folge|Cap[iíÍ]tulo|Ep)"""
+    /** "S1 E3", "S01E03", "S1:E3", "Season 1, Episode 3", "Seizoen 2 Afl. 4", or just "Episode 3" / "Aflevering 3". */
+    private val EPISODE = Regex(
+        """$NB(?:(?:Season|Seizoen|Staffel|Saison|Temporada|S)\s*\.?\s*\d{1,3}\s*[:·.,|/-]?\s*(?:$EP|E)\s*\.?\s*\d{1,4}|$EP\s*\.?\s*\d{1,4})$NA""",
+        RegexOption.IGNORE_CASE)
+
+    private fun norm(s: String) = s.lowercase().filter { it.isLetterOrDigit() }
+
+    /** The text before an episode marker in [s], normalised; null without a marker, "" when the marker comes first. */
+    private fun before(s: String): String? = EPISODE.find(s)?.let { norm(s.substring(0, it.range.first)) }
+
+    /**
+     * The show an entry of MyTV's own history belongs to, or null when that cannot be told for sure. Only an explicit
+     * episode marker ("S1 E3", "Episode 3") says it is an episode: the show is the text before it in the title, or the
+     * subtitle when the title starts with the marker, or the text before a marker in the subtitle. A title and
+     * subtitle without a marker (a film, a YouTube video and its channel) never merge: a channel is not a show.
+     */
+    fun showOf(title: String, sub: String?): String? {
+        val inTitle = before(title)
+        if (!inTitle.isNullOrEmpty()) return inTitle
+        val s = sub?.takeIf { it.isNotBlank() } ?: return null
+        val inSub = before(s)
+        return when {
+            inTitle != null && inSub == null -> norm(s).ifEmpty { null }
+            else -> inSub?.ifEmpty { null }
+        }
+    }
+
+    /** Several episodes of one show in one app: only the newest stays. Entries whose show is unknown all stay. Newest first. */
+    fun onePerShow(items: List<WatchItem>): List<WatchItem> {
+        val seen = HashSet<String>()
+        return items.sortedByDescending { it.engagedAt }.filter { i -> showOf(i.title, i.subtitle)?.let { seen.add(i.pkg + "|" + it) } ?: true }
+    }
+}
+
 /**
  * "Continue watching" from Android TV's TvProvider: the Watch Next row that apps (Netflix, …) publish for the
  * launcher, plus their preview programmes as fallback (needs READ_TV_LISTINGS, a runtime permission the viewer grants
@@ -42,7 +93,7 @@ object WatchNext {
 
     fun allowed(c: Context) = c.checkSelfPermission(PERMISSION) == PackageManager.PERMISSION_GRANTED
 
-    /** Newest first, one card per app and title, at most [perApp] from one app (as Google TV does). */
+    /** Newest first, one card per app and title, at most [perApp] from one app (as Google TV does); see [WatchRules]. */
     fun load(c: Context, limit: Int = 12, perApp: Int = 4): List<WatchItem> {
         val wn = if (allowed(c)) query(c, WATCH_NEXT) else emptyList()
         // Apps that keep their "continue" in a preview channel of their own (no Watch Next rows): those items, with
@@ -56,8 +107,15 @@ object WatchNext {
         Log.i("MyTV", "watch next: ${wn.size} published, ${preview.size} from channels, ${own.size} from own history")
         val perPkg = HashMap<String, Int>()
         val off = appsOff(c)
+        val now = System.currentTimeMillis()
+        val pm = c.packageManager
+        val launchable = HashMap<String, Boolean>()     // once per app and refresh, not per card or per draw
         return (published + own).filter { it.pkg !in off }.sortedByDescending { it.engagedAt }.distinctBy { cardKey(it) }
+            // The newest word on a title decides: watched or long untouched, the card goes, whoever published it.
+            .filter { WatchRules.keep(it, now) }
             .filter { (hidden[cardKey(it)] ?: -1L) < it.engagedAt }
+            // Only cards OK can open (as [open] does): the app's own link, or else the app, must still start.
+            .filter { launchable.getOrPut(it.pkg) { appIntent(pm, it.pkg) != null } || direct(c, it) != null }
             .filter { item -> perPkg.merge(item.pkg, 1, Int::plus)!! <= perApp }.take(limit)
     }
 
@@ -162,17 +220,27 @@ object WatchNext {
      */
     fun open(c: Context, item: WatchItem): Boolean = runCatching {
         if (item.pkg == c.packageName) return false
-        val direct = item.intentUri?.let { Intent.parseUri(it, Intent.URI_INTENT_SCHEME) }?.apply {
-            selector = null; clipData = null; flags = 0; setPackage(item.pkg)
-            component?.let { if (it.packageName != item.pkg) component = null }
-        }?.takeIf { it.resolveActivity(c.packageManager) != null }
+        val direct = direct(c, item)
         // YouTube without the video: its search for the title is closer than its start page (else the app as before).
         val search = if (direct != null) null else youTubeSearchQuery(item)?.let { q ->
             Intent(Intent.ACTION_SEARCH).setPackage(item.pkg).putExtra(SearchManager.QUERY, q).takeIf { it.resolveActivity(c.packageManager) != null }
         }
         if (search != null && runCatching { c.startActivity(search.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }.isSuccess) return true
         // The app's own link where it still works; otherwise just the app.
-        val i = direct ?: c.packageManager.getLeanbackLaunchIntentForPackage(item.pkg) ?: c.packageManager.getLaunchIntentForPackage(item.pkg) ?: return false
+        val i = direct ?: appIntent(c.packageManager, item.pkg) ?: return false
         c.startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); true
     }.getOrDefault(false)
+
+    /** The item's own link, made safe as described at [open], when it still leads somewhere in its app. */
+    private fun direct(c: Context, item: WatchItem): Intent? = runCatching {
+        item.intentUri?.let { Intent.parseUri(it, Intent.URI_INTENT_SCHEME) }?.apply {
+            selector = null; clipData = null; flags = 0; setPackage(item.pkg)
+            component?.let { if (it.packageName != item.pkg) component = null }
+        }?.takeIf { it.resolveActivity(c.packageManager) != null }
+    }.getOrNull()
+
+    /** The app's start screen, null when it is not installed (any more) or cannot be started. */
+    private fun appIntent(pm: PackageManager, pkg: String): Intent? = runCatching {
+        pm.getLeanbackLaunchIntentForPackage(pkg) ?: pm.getLaunchIntentForPackage(pkg)
+    }.getOrNull()
 }

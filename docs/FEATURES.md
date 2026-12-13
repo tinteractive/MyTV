@@ -18,7 +18,10 @@
 - **Continue watching:** what you were watching, on the right under the weather, also for apps that do not publish it
   themselves (such as YouTube) and from your own Plex server. OK continues where you stopped, in the right episode
   where the app allows it; hold OK on a card to remove it. Adverts and trailers do not count; a title counts as
-  watched from 95 % (the credits). Settings → Home screen → **Continue watching** switches it on or off and chooses
+  watched from 95 % (the credits), also on the cards apps make themselves. A card you have not touched for two months
+  goes away by itself (after one month for what MyTV keeps itself), and so do cards of apps that are no longer
+  installed. Several episodes of one series that MyTV keeps itself show as one card, the newest, when the app gives
+  an episode number (such as S1 E3). Settings → Home screen → **Continue watching** switches it on or off and chooses
   its sources (Plex, and each app on or off). Plex appears there when the Plex app is installed: link it once with a
   code at plex.tv/link.
 - **Sources:** switch to HDMI devices and live TV in one press; connected devices first.
