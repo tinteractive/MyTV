@@ -25,6 +25,9 @@ data class WatchItem(
 /** What to search YouTube for when the item has no working link (MyTV's history did not find the video): its title. */
 internal fun youTubeSearchQuery(item: WatchItem): String? = item.title.trim().takeIf { "youtube" in item.pkg && it.isNotEmpty() }
 
+/** YouTube's search page for [query]: YouTube for Android TV has no ACTION_SEARCH, but opens this link on its results. */
+internal fun youTubeSearchUrl(query: String): String = "https://www.youtube.com/results?search_query=" + java.net.URLEncoder.encode(query, "UTF-8")
+
 /** The row's rules that need no Android: which cards still count as "continue", and one card per show. Unit-tested. */
 internal object WatchRules {
     /** From here on a title counts as watched (the credits), as in MyTV's own [History]. */
@@ -222,8 +225,12 @@ object WatchNext {
         if (item.pkg == c.packageName) return false
         val direct = direct(c, item)
         // YouTube without the video: its search for the title is closer than its start page (else the app as before).
+        // The search action where the app has one, otherwise its search-results link (YouTube for Android TV).
         val search = if (direct != null) null else youTubeSearchQuery(item)?.let { q ->
-            Intent(Intent.ACTION_SEARCH).setPackage(item.pkg).putExtra(SearchManager.QUERY, q).takeIf { it.resolveActivity(c.packageManager) != null }
+            listOf(
+                Intent(Intent.ACTION_SEARCH).putExtra(SearchManager.QUERY, q),
+                Intent(Intent.ACTION_VIEW, android.net.Uri.parse(youTubeSearchUrl(q))),
+            ).map { it.setPackage(item.pkg) }.firstOrNull { it.resolveActivity(c.packageManager) != null }
         }
         if (search != null && runCatching { c.startActivity(search.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }.isSuccess) return true
         // The app's own link where it still works; otherwise just the app.
