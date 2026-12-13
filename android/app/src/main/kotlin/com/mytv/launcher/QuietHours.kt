@@ -21,6 +21,11 @@ object QuietHours {
     private const val PREFS = "mytv"
     private var thread: HandlerThread? = null
     private var h: Handler? = null
+    private var listening = false
+
+    /** Android's volume-changed broadcast (hidden constants; sent to registered receivers only). */
+    private const val VOLUME_CHANGED = "android.media.VOLUME_CHANGED_ACTION"
+    private const val EXTRA_STREAM = "android.media.EXTRA_VOLUME_STREAM_TYPE"
 
     data class Settings(val on: Boolean, val from: Int, val to: Int, val maxPercent: Int, val sonos: String?)
 
@@ -53,23 +58,48 @@ object QuietHours {
             .any { it.type == AudioDeviceInfo.TYPE_BLUETOOTH_A2DP }
     }.getOrDefault(false)
 
-    /** Called by the Home-button service when it connects, and after a change: checks every 3 s, only while on. */
+    /** In the window and the screen on: nothing to limit while the TV is off (no soundbar requests all night). */
+    private fun watching(app: Context, s: Settings): Boolean = inWindow(s) &&
+        runCatching { (app.getSystemService(Context.POWER_SERVICE) as android.os.PowerManager).isInteractive }.getOrDefault(true)
+
+    /**
+     * Called by the Home-button service when it connects, and after a change. The TV's own volume is limited the
+     * moment it changes (Android's volume broadcast), so a press on Volume up is never loud; a check every 3 s while
+     * on stays for the Sonos soundbar, whose volume Android does not report.
+     */
     fun start(c: Context) {
         val app = c.applicationContext
         if (thread == null) thread = HandlerThread("mytv-quiet").apply { start() }.also { h = Handler(it.looper) }
         val handler = h ?: return
         handler.removeCallbacksAndMessages(null)
+        listen(app, handler)
         val tick = object : Runnable {
             override fun run() {
                 val s = settings(app)
                 if (!s.on) return
-                // Nothing to limit while the TV is off: no request to the soundbar every few seconds all night.
-                val watching = inWindow(s) && runCatching { (app.getSystemService(Context.POWER_SERVICE) as android.os.PowerManager).isInteractive }.getOrDefault(true)
+                val watching = watching(app, s)
                 if (watching) runCatching { enforce(app, s) }.onFailure { Log.w("MyTV", "quiet hours: $it") }
                 handler.postDelayed(this, if (watching) 3_000L else 60_000L)
             }
         }
         handler.post(tick)
+    }
+
+    /** Once per process: a change of the media volume is checked at once, on the quiet-hours thread. */
+    private fun listen(app: Context, handler: Handler) {
+        if (listening) return
+        listening = true
+        val receiver = object : android.content.BroadcastReceiver() {
+            override fun onReceive(ctx: Context, i: android.content.Intent) {
+                if (i.getIntExtra(EXTRA_STREAM, -1) != AudioManager.STREAM_MUSIC) return
+                val s = settings(app)
+                if (s.on && watching(app, s) && !soundOverHdmi(app)) runCatching { enforce(app, s) }.onFailure { Log.w("MyTV", "quiet hours: $it") }
+            }
+        }
+        runCatching {
+            androidx.core.content.ContextCompat.registerReceiver(app, receiver, android.content.IntentFilter(VOLUME_CHANGED), null, handler,
+                androidx.core.content.ContextCompat.RECEIVER_NOT_EXPORTED)
+        }.onFailure { listening = false; Log.w("MyTV", "quiet hours: volume broadcast: $it") }
     }
 
     private fun enforce(c: Context, s: Settings) {
