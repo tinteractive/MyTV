@@ -3,7 +3,7 @@
 <resources>
     <string name="app_name">MyTV Launcher</string>
     <string name="home_watch_label">MyTV tipka Početna</string>
-    <string name="home_watch_description">Otvara MyTV kad se pojavi vlastiti početni zaslon televizora (na primjer nakon tipke Početna ili pri uključivanju). Vidi samo da je taj početni zaslon došao u prvi plan; ne čita sadržaj zaslona. Od tipki daljinskog upravljača koristi samo nekoliko: tipke Izvori i Aplikacije otvaraju Izvore odnosno Sve aplikacije u MyTV-u; kad iz MyTV-a otvorite početni zaslon televizora, sljedeći pritisak na Početna vraća vas natrag; a dok MyTV uči tipku, koristi sljedeću pritisnutu tipku. Sve ostale tipke prosljeđuju se nepromijenjene i ne koriste se.</string>
+    <string name="home_watch_description">Otvara MyTV kad se pojavi vlastiti početni zaslon televizora (na primjer nakon tipke Početna ili pri uključivanju). Vidi samo da je taj početni zaslon došao u prvi plan; ne čita sadržaj zaslona. Od tipki daljinskog upravljača koristi samo nekoliko: tipke Izvori i Aplikacije otvaraju Izvore odnosno Sve aplikacije u MyTV-u; tipka Početna odmah otvara MyTV; a dok MyTV uči tipku, koristi sljedeću pritisnutu tipku. Sve ostale tipke prosljeđuju se nepromijenjene i ne koriste se.</string>
     <string name="all_apps">Sve aplikacije</string>
     <string name="settings">Postavke</string>
     <string name="wx_choose_location">Odaberite mjesto za prognozu</string>

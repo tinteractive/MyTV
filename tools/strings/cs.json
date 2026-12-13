@@ -4,7 +4,7 @@
  "strings": {
   "app_name": "MyTV Launcher",
   "home_watch_label": "Tlačítko Domů MyTV",
-  "home_watch_description": "Otevře MyTV, když se objeví vlastní domovská obrazovka televize (například po stisknutí tlačítka Domů nebo při spuštění). Vidí pouze to, že se tato domovská obrazovka dostala do popředí; nečte žádný obsah obrazovky. Z tlačítek dálkového ovladače používá jen několik: tlačítka Zdroje a Aplikace otevřou v MyTV Zdroje, resp. Všechny aplikace; když z MyTV otevřete vlastní domovskou obrazovku televize, další stisknutí tlačítka Domů vás vrátí zpět; a když MyTV učíte tlačítko, použije další stisknuté tlačítko. Všechna ostatní tlačítka se beze změny předávají dál a nepoužívají se.",
+  "home_watch_description": "Otevře MyTV, když se objeví vlastní domovská obrazovka televize (například po stisknutí tlačítka Domů nebo při spuštění). Vidí pouze to, že se tato domovská obrazovka dostala do popředí; nečte žádný obsah obrazovky. Z tlačítek dálkového ovladače používá jen několik: tlačítka Zdroje a Aplikace otevřou v MyTV Zdroje, resp. Všechny aplikace; tlačítko Domů otevře MyTV okamžitě; a když MyTV učíte tlačítko, použije další stisknuté tlačítko. Všechna ostatní tlačítka se beze změny předávají dál a nepoužívají se.",
   "all_apps": "Všechny aplikace",
   "settings": "Nastavení",
   "wx_choose_location": "Vybrat místo pro počasí",

@@ -3,7 +3,7 @@
 <resources>
     <string name="app_name">MyTV Launcher</string>
     <string name="home_watch_label">MyTV Hjem-knap</string>
-    <string name="home_watch_description">Åbner MyTV, når tv’ets egen startskærm vises (for eksempel efter Hjem-knappen eller ved opstart). Ser kun, at denne startskærm kommer i forgrunden; læser intet skærmindhold. Bruger kun nogle få af fjernbetjeningens knapper: Kilder-knappen og Apps-knappen åbner Kilder og Alle apps i MyTV; når du har åbnet tv’ets egen startskærm fra MyTV, bringer næste tryk på Hjem dig tilbage; og mens du indlærer en knap i MyTV, bruges den næste knap, du trykker på. Alle andre knapper sendes uændret videre og bruges ikke.</string>
+    <string name="home_watch_description">Åbner MyTV, når tv’ets egen startskærm vises (for eksempel efter Hjem-knappen eller ved opstart). Ser kun, at denne startskærm kommer i forgrunden; læser intet skærmindhold. Bruger kun nogle få af fjernbetjeningens knapper: Kilder-knappen og Apps-knappen åbner Kilder og Alle apps i MyTV; Hjem-knappen åbner MyTV med det samme; og mens du indlærer en knap i MyTV, bruges den næste knap, du trykker på. Alle andre knapper sendes uændret videre og bruges ikke.</string>
     <string name="all_apps">Alle apps</string>
     <string name="settings">Indstillinger</string>
     <string name="wx_choose_location">Vælg sted for vejret</string>
