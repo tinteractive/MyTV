@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
   pull_request:
+  # Started by the Dependabot checksums workflow after it added checksums to a pull request.
+  workflow_dispatch:
 
 # Read-only: this workflow builds and checks; it publishes nothing and uses no secrets.
 permissions:
