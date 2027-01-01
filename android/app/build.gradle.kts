@@ -96,16 +96,16 @@ dependencies {
     implementation("androidx.compose.foundation:foundation")
     implementation("androidx.activity:activity-compose:1.13.0")
     implementation("androidx.lifecycle:lifecycle-runtime-compose:2.11.0")
-    implementation("androidx.core:core-ktx:1.19.1")
+    implementation("androidx.core:core-ktx:1.20.0")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0")
     // Installs the Compose libraries' baseline profiles on sideloaded installs (no Play Store to do it).
     implementation("androidx.profileinstaller:profileinstaller:1.4.1")
-    implementation("com.google.zxing:core:3.5.4")
+    implementation("com.google.zxing:core:3.6.0")
     // Reads the orientation of photos sent from a phone; safer than the platform's own reader on older Android.
     implementation("androidx.exifinterface:exifinterface:1.4.2")
 
     testImplementation("junit:junit:4.13.2")
-    testImplementation("org.json:json:20260814")
+    testImplementation("org.json:json:20261213")
     // Android in a plain JVM test (HomeState: overlay stack, focus, profiles, PIN); never part of the app itself.
     testImplementation("org.robolectric:robolectric:4.18.1")
 }
